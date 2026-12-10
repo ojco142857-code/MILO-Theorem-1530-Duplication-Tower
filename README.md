@@ -1,4 +1,4 @@
-# Logro Matemático #12 — Teorema #1530 de MILO (`torre_duplicacion_sin_cancelacion_E_MILO_8_150`)
+# Teorema #1530 de MILO (`torre_duplicacion_sin_cancelacion_E_MILO_8_150`)
 
 ## Español
 
