@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#1530 de MILO:\\
+Torre de duplicación entera sin cancelación en $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$,\\
+coprimalidad por pares e inyectividad global de las abscisas $t_k = r_k^2 / w_k^2$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+El proyecto MILO estudia como objetivo principal el problema abierto de existencia de un cuadrado mágico primitivo $3 \times 3$ formado por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos con ocho sumas mágicas iguales (Niveles $N_1$ y $N_2$ cerrados; Nivel 3 triprimo $N_3$ en investigación). En la línea complementaria de la Sección 8.150 (cuadrados mágicos primitivos $7/9$ con signo en geometría $T_4$), la infinitud de la familia descansa sobre una torre de duplicación entera explícita en la curva elíptica $E_{\mathrm{MILO}} : Y^2 = t(t - 16)(t - 17)$.
+
+\textbf{Enunciado completo (Teorema \#1530 y extensión estructural de cuatro motores).}
+El Teorema \#1530 del Índice Maestro de MILO (\path{torre_duplicacion_sin_cancelacion_E_MILO_8_150}, Sección 8.150, líneas 451--599 de \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}) define la recurrencia entera $(r_0, s_0, z_0, w_0) = (13, 5, 4, 3)$ y
+\[
+r_{k+1} = |r_k^4 - 272 w_k^4|,\quad
+s_{k+1} = |r_k^4 - 32 r_k^2 w_k^2 + 272 w_k^4|,\quad
+z_{k+1} = |r_k^4 - 34 r_k^2 w_k^2 + 272 w_k^4|,\quad
+w_{k+1} = 2 r_k s_k z_k w_k,
+\]
+y demuestra que para todo $k \in \mathbb{N}$ rigen: $s_k^2 = z_k^2 + w_k^2$, $r_k^2 = s_k^2 + 16 w_k^2$, $r_k \equiv 1 \pmod 2$, $17 \nmid r_k$, $r_k, s_k, z_k > 0$, $3 \cdot 2^k \le w_k$ y $\gcd(r_k, w_k) = 1$. Desarrollamos su prueba inductiva completa junto con los cuatro motores estructurales (ecuación de Weierstrass e inyectividad global de $t_k = r_k^2 / w_k^2$, divisibilidad $2^k \mid w_k$, coprimalidad por pares con necesidad de $2 \nmid r$ y $17 \nmid r$, y los tres primeros pasos exactos).
+
+\textbf{Delimitación honesta del alcance.} Este resultado certifica incondicionalmente la torre de duplicación sin cancelación y la infinitud de puntos racionales sobre $E_{\mathrm{MILO}}(\mathbb{Q})$ (motor aritmético de la familia $7/9$ con signo de la Sección 8.150). No produce soluciones en el dominio estrictamente positivo ($+z^2 > 0$) de MILO ni cierra $N_3$ o el problema general $9/9$ ($\omega(E) \ge 4$), los cuales permanecen abiertos.
+
+\section{Paso 1: Demostración inductiva del Teorema \#1530}
+\textbf{Base ($k = 0$).} Para $(13, 5, 4, 3)$ se verifican directamente $5^2 = 4^2 + 3^2$, $13^2 = 5^2 + 16\cdot 3^2$, $13 \equiv 1 \pmod 2$, $13 \not\equiv 0 \pmod{17}$, $13, 5, 4 > 0$, $3 \cdot 2^0 = 3 \le 3$, y la identidad de Bézout $1 \cdot 13 + (-4) \cdot 3 = 1$, luego $\gcd(13, 3) = 1$.
+
+\textbf{Paso inductivo ($k \to k + 1$).} Supongamos válidas las nueve propiedades en el paso $k$ y definamos $R = r_k^4 - 272 w_k^4$, $S = r_k^4 - 32 r_k^2 w_k^2 + 272 w_k^4$ y $Z = r_k^4 - 34 r_k^2 w_k^2 + 272 w_k^4$.
+\begin{enumerate}
+  \item \textbf{Conservación de las dos cuádricas:} De $s_k^2 = r_k^2 - 16 w_k^2$ y $z_k^2 = r_k^2 - 17 w_k^2$ se deduce $(r_k s_k z_k)^2 = r_k^2 (r_k^2 - 16 w_k^2)(r_k^2 - 17 w_k^2)$. Expandiendo $S^2 - Z^2$ y $R^2 - S^2$ resultan las identidades exactas
+  \[
+  S^2 - Z^2 = 4 w_k^2 r_k^2 (r_k^2 - 16 w_k^2)(r_k^2 - 17 w_k^2) = (2 r_k s_k z_k w_k)^2 = w_{k+1}^2,
+  \]
+  \[
+  R^2 - S^2 = 64 w_k^2 r_k^2 (r_k^2 - 16 w_k^2)(r_k^2 - 17 w_k^2) = 16 (2 r_k s_k z_k w_k)^2 = 16 w_{k+1}^2.
+  \]
+  \item \textbf{Paridad, no divisibilidad por $17$ y positividad:} Como $r_k$ es impar, $r_k^4$ es impar; al ser $32, 34, 272$ pares, los tres enteros $R, S, Z$ son impares, luego $r_{k+1}, s_{k+1}, z_{k+1} > 0$ y $r_{k+1} \equiv 1 \pmod 2$. Además, como $17$ es primo y $17 \nmid r_k$, resulta $17 \nmid r_k^4$, y al ser $272 = 16 \cdot 17$ sigue $17 \nmid R$, luego $17 \nmid r_{k+1}$.
+  \item \textbf{Crecimiento exponencial:} De $r_k s_k z_k \ge 1$ y $3 \cdot 2^k \le w_k$ resulta $w_{k+1} = 2 r_k s_k z_k w_k \ge 2 w_k \ge 3 \cdot 2^{k+1}$.
+  \item \textbf{Ausencia de cancelación prima ($\gcd(r_{k+1}, w_{k+1}) = 1$):} Supóngase por contradicción que existe un primo $q$ dividiendo a $r_{k+1} = |R|$ y a $w_{k+1} = 2 r_k s_k z_k w_k$. Como $2 \nmid r_{k+1}$ y $17 \nmid r_{k+1}$, necesariamente $q \notin \{2, 17\}$. Además $q \nmid w_k$ (si $q \mid w_k$, entonces $q \mid r_k^4 = R + 272 w_k^4 \implies q \mid r_k$, contradiciendo $\gcd(r_k, w_k) = 1$). Por primalidad de $q$, quedan tres casos:
+  \begin{itemize}
+    \item $q \mid r_k$: entonces $q \mid 272 w_k^4 = r_k^4 - R$; al ser $272 = 2^4 \cdot 17$ y $q \notin \{2, 17\}$, resulta $q \mid w_k$, contradicción.
+    \item $q \mid s_k$: usando $r_k^2 = s_k^2 + 16 w_k^2$, rige $16 w_k^4 = s_k^2(r_k^2 + 16 w_k^2) - R$, luego $q \mid 2^4 w_k^4 \implies q \mid w_k$, contradicción.
+    \item $q \mid z_k$: usando $r_k^2 = z_k^2 + 17 w_k^2$, rige $17 w_k^4 = R - z_k^2(r_k^2 + 17 w_k^2)$, luego $q \mid 17 w_k^4 \implies q \mid w_k$, contradicción.
+  \end{itemize}
+  Por consiguiente $\gcd(r_{k+1}, w_{k+1}) = 1$. \hfill$\square$
+\end{enumerate}
+
+\section{Paso 2: Curva de Weierstrass, inyectividad de $t_k$ y coprimalidad por pares}
+\textbf{Motor 1 (Curva $E_{\mathrm{MILO}}$ e inyectividad):} De $s_k^2 = r_k^2 - 16 w_k^2$ y $z_k^2 = r_k^2 - 17 w_k^2$ sigue inmediatamente $(r_k s_k z_k)^2 = r_k^2 (r_k^2 - 16 w_k^2)(r_k^2 - 17 w_k^2)$. Además, como $w_k > 0$ y $r_k s_k z_k \ge 1$, resulta $w_{k+1} = 2 r_k s_k z_k w_k > w_k$, de donde $j < k \implies w_j < w_k$. Si $r_j^2 w_k^2 = r_k^2 w_j^2$ para $j < k$, como $\gcd(w_j^2, r_j^2) = \gcd(w_k^2, r_k^2) = 1$, se deduce $w_j^2 \mid w_k^2$ y $w_k^2 \mid w_j^2$, luego $w_j^2 = w_k^2$, contradiciendo $w_j < w_k$. Así las abscisas racionales $t_k = r_k^2 / w_k^2$ son dos a dos distintas.
+
+\textbf{Motores 2 y 3 (Divisibilidad $2$-ádica, coprimalidad por pares y necesidad):} Por inducción sobre $k$, $2^k \mid w_k$ (ya que $w_{k+1} = 2 r_k s_k z_k w_k$) y $s_{k+1}, z_{k+1}$ son impares. Si un primo $q$ dividiera a $s_k$ y $w_k$ (resp.\ a $z_k$ y $w_k$), entonces $q \mid r_k^2 = s_k^2 + 16 w_k^2$ (resp.\ $z_k^2 + 17 w_k^2$), forzando $q \mid \gcd(r_k, w_k) = 1$, absurdo; luego $\gcd(s_k, w_k) = \gcd(z_k, w_k) = 1$. Los ejemplos $2 \mid (2^4 - 272 \cdot 1^4)$ y $17 \mid (17^4 - 272 \cdot 1^4)$ muestran la necesidad estricta de $2 \nmid r_k$ y $17 \nmid r_k$.
+
+\section{Paso 3: Tres primeros pasos exactos y correspondencia formal en Lean 4}
+\begin{center}
+\scriptsize
+\begin{tabular}{crrrr}
+\hline
+$k$ & $r_k$ & $s_k$ & $z_k$ & $w_k$ \\
+\hline
+$0$ & $13$ & $5$ & $4$ & $3$ \\
+$1$ & $6529$ & $1921$ & $1121$ & $1560$ \\
+$2$ & $206\,237\,591\,201\,281$ & $108\,376\,421\,998\,081$ & $99\,101\,805\,717\,119$ & $43\,866\,626\,821\,680$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Los módulos \path{Teorema1530TorreDuplicacionEMILO.lean} y \path{Teorema1530TorreDuplicacionEMILOVerificado.lean} compilan en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}) con sus $6/6$ declaraciones exclusivamente sobre axiomas estándar.
+
+\textbf{Alcance honesto.} Certifica la torre de duplicación sin cancelación y la infinitud de puntos racionales en $E_{\mathrm{MILO}}$ (régimen con signo); el dominio estrictamente positivo ($+z^2 > 0$) de MILO, $N_3$ global y el problema general $9/9$ permanecen abiertos.
+
+\end{document}

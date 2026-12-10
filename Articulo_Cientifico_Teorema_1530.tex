@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Torre de duplicación entera sin cancelación en la curva elíptica\\
+$E_{\mathrm{MILO}} : Y^2 = t(t - 16)(t - 17)$ e infinitud de puntos racionales\\[4pt]
+\large Teorema \#1530 del Índice Maestro de MILO (\path{torre_duplicacion_sin_cancelacion_E_MILO_8_150})}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el proyecto MILO sobre el problema abierto de existencia de un cuadrado mágico primitivo $3 \times 3$ de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$), la línea complementaria de la Sección 8.150 parametriza cuadrados mágicos primitivos $7/9$ con signo ($\pm z^2$, geometría $T_4$) mediante la curva elíptica $E_{\mathrm{MILO}} : Y^2 = t(t - 16)(t - 17)$. Para garantizar que la iteración de duplicación sobre el punto racional $2 P = (169/9, -260/27)$ genera infinitas soluciones primitivas distintas sin colapso de denominadores, el \textbf{Teorema \#1530} del Índice Maestro de MILO (\path{torre_duplicacion_sin_cancelacion_E_MILO_8_150}) demuestra por inducción completa sobre $k \in \mathbb{N}$ que la recurrencia entera $(r_k, s_k, z_k, w_k)$ conserva indefinidamente $s_k^2 = z_k^2 + w_k^2$, $r_k^2 = s_k^2 + 16 w_k^2$, $2 \nmid r_k$, $17 \nmid r_k$, la \textbf{ausencia absoluta de cancelación prima} $\gcd(r_k, w_k) = 1$ y el crecimiento exponencial $3 \cdot 2^k \le w_k$. En este artículo exponemos su demostración completa y cuatro motores estructurales derivados —ecuación de Weierstrass homogeneizada e inyectividad global de las abscisas $t_k = r_k^2 / w_k^2$, divisibilidad $2$-ádica $2^k \mid w_k$, coprimalidad por pares $\gcd(s_k, w_k) = \gcd(z_k, w_k) = 1$ con necesidad de $2 \nmid r$ y $17 \nmid r$, y evaluación exacta de los tres primeros pasos ($w_2 = 43\,866\,626\,821\,680$)—, todo verificado en Lean 4.36.0 + Mathlib sin \texttt{sorry} ni \texttt{native\_decide}.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, curva elíptica $E_{\mathrm{MILO}}$, duplicación sin cancelación, infinitud de puntos racionales, verificación formal en Lean 4.
+
+\section{Introducción y alcance del resultado}
+El problema principal de determinar si existe una matriz mágica primitiva $3 \times 3$ cuyas nueve entradas son cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con ocho sumas mágicas iguales, permanece abierto. Su marco moderno articula el enfoque elíptico de Bremner \cite{bremner}, la aritmética en enteros gaussianos y anillos finitos de Cain \cite{cain}, la existencia constructiva en órdenes $\ge 4$ probada por Rome y Yamagishi \cite{rome} y la geometría algebraica de la superficie asociada estudiada por Auel y Singer \cite{auel}. En el proyecto MILO quedaron previamente cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$) y continúa abierta la investigación del nivel triprimo $N_3$ ($\omega(L) = 3$) en el dominio estrictamente positivo $+z^2 > 0$.
+
+En la línea complementaria de la Sección 8.150 \cite{sec8150}, el puente polinómico hacia la familia paramétrica $7/9$ con signo ($+5/-2$, Teorema \#1529) depende de producir una sucesión infinita de cuaternas enteras $(r_k, s_k, z_k, w_k)$ sobre la curva elíptica $E_{\mathrm{MILO}} : Y^2 = t(t - 16)(t - 17)$ mediante la ley de duplicación entera iniciada en $(13, 5, 4, 3)$:
+\[
+r_{k+1} = |r_k^4 - 272 w_k^4|,\quad
+s_{k+1} = |r_k^4 - 32 r_k^2 w_k^2 + 272 w_k^4|,\quad
+z_{k+1} = |r_k^4 - 34 r_k^2 w_k^2 + 272 w_k^4|,\quad
+w_{k+1} = 2 r_k s_k z_k w_k.
+\]
+Este artículo desarrolla la demostración completa y la certificación formal del \textbf{Teorema \#1530} del Índice Maestro de MILO (\path{torre_duplicacion_sin_cancelacion_E_MILO_8_150}):
+
+\medskip
+\textbf{Teorema (Teorema \#1530 — Torre sin cancelación e inyectividad en $E_{\mathrm{MILO}}$).}
+\emph{Para todo entero $k \ge 0$, el estado $(r_k, s_k, z_k, w_k) = \texttt{pasoTorre } k$ cumple incondicionalmente:}
+\begin{enumerate}
+  \item \emph{$s_k^2 = z_k^2 + w_k^2$, $r_k^2 = s_k^2 + 16 w_k^2$, $r_k^2 = z_k^2 + 17 w_k^2$ y la ecuación de Weierstrass homogeneizada $(r_k s_k z_k)^2 = r_k^2 (r_k^2 - 16 w_k^2)(r_k^2 - 17 w_k^2)$.}
+  \item \emph{$2 \nmid r_k$, $17 \nmid r_k$, $r_k, s_k, z_k > 0$, $3 \cdot 2^k \le w_k$, $2^k \mid w_k$ y $\gcd(r_k, w_k) = \gcd(s_k, w_k) = \gcd(z_k, w_k) = 1$.}
+  \item \emph{Para todos $0 \le j < k$, $w_j < w_k$ y $r_j^2 w_k^2 \ne r_k^2 w_j^2$, de modo que las abscisas racionales $t_k = r_k^2 / w_k^2$ constituyen una sucesión infinita de puntos racionales dos a dos distintos en $E_{\mathrm{MILO}}(\mathbb{Q})$.}
+\end{enumerate}
+\medskip
+
+\textbf{Delimitación honesta del alcance.} Este teorema certifica incondicionalmente la ausencia de cancelación prima y la infinitud de puntos racionales producidos por duplicación sobre la curva elíptica $E_{\mathrm{MILO}}$ (que alimenta la familia $7/9$ con signo de la Sección 8.150). No produce soluciones en el dominio principal estrictamente positivo ($+z^2 > 0$) de MILO ni cierra $N_3$ ni el problema general $9/9$ ($\omega(E) \ge 4$), los cuales permanecen abiertos.
+
+\section{Mecanismo aritmético de no cancelación sobre los primos $2$ y $17$}
+La clave de la prueba inductiva reside en el discriminante implícito $272 = 16 \cdot 17 = 2^4 \cdot 17$ de los tres factores $t$, $t - 16$ y $t - 17$ de $E_{\mathrm{MILO}}$ \cite{dem}. En el paso $k \to k + 1$:
+\begin{itemize}
+  \item \textbf{Invariancia de paridad y módulo $17$:} como $272 \equiv 0 \pmod{2}$ y $272 \equiv 0 \pmod{17}$, de $2 \nmid r_k$ y $17 \nmid r_k$ se sigue inmediatamente $R = r_k^4 - 272 w_k^4 \equiv r_k^4 \not\equiv 0$ tanto $\bmod\,2$ como $\bmod\,17$.
+  \item \textbf{Eliminación de todo primo común $q \mid \gcd(r_{k+1}, w_{k+1})$:} ya descartados $q = 2$ y $q = 17$, como $w_{k+1} = 2 r_k s_k z_k w_k$, un primo común $q$ debe dividir a $w_k$, $r_k$, $s_k$ o $z_k$. Si $q \mid w_k$, entonces $q \mid r_k^4 = R + 272 w_k^4$, contradiciendo $\gcd(r_k, w_k) = 1$. En los tres casos restantes las identidades exactas
+  \[
+  272 w_k^4 = r_k^4 - R,\qquad
+  16 w_k^4 = s_k^2 (r_k^2 + 16 w_k^2) - R,\qquad
+  17 w_k^4 = R - z_k^2 (r_k^2 + 17 w_k^2)
+  \]
+  fuerzan $q \mid w_k$ (al ser $q \notin \{2, 17\}$), lo cual vuelve a contradecir $\gcd(r_k, w_k) = 1$.
+\end{itemize}
+
+\section{Inyectividad de $t_k = r_k^2 / w_k^2$, necesidad y pasos exactos $k = 0, 1, 2$}
+El Motor 1 deduce de $w_j < w_k$ y $\gcd(r_j^2, w_j^2) = \gcd(r_k^2, w_k^2) = 1$ que $r_j^2 w_k^2 = r_k^2 w_j^2$ obligaría a $w_j^2 = w_k^2$, contradicción; por tanto la sucesión $\{t_k = r_k^2 / w_k^2\}_{k \ge 0}$ es estrictamente inyectiva. El Motor 2 prueba $2^k \mid w_k$ y la imparidad de $s_{k+1}, z_{k+1}$, y el Motor 3 certifica $\gcd(s_k, w_k) = \gcd(z_k, w_k) = 1$ junto con los contraejemplos de cancelación $2 \mid (2^4 - 272\cdot 1^4)$ y $17 \mid (17^4 - 272\cdot 1^4)$. Finalmente, el Motor 4 certifica los tres primeros estados exactos:
+\begin{itemize}
+  \item $k = 0$: $(r_0, s_0, z_0, w_0) = (13,\; 5,\; 4,\; 3)$;
+  \item $k = 1$: $(r_1, s_1, z_1, w_1) = (6529,\; 1921,\; 1121,\; 1560)$;
+  \item $k = 2$: $(r_2, s_2, z_2, w_2) = (206\,237\,591\,201\,281,\; 108\,376\,421\,998\,081,\; 99\,101\,805\,717\,119,\; 43\,866\,626\,821\,680)$.
+\end{itemize}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El paquete \path{12_Teorema_1530_Torre_Duplicacion_E_MILO/} contiene el extracto puro (\texttt{Teorema1530\allowbreak TorreDuplicacionEMILO.lean}) y el objetivo Lake extendido (\texttt{Teorema1530\allowbreak TorreDuplicacionEMILO\allowbreak Verificado.lean}), compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}, exclusivamente sobre axiomas estándar):
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{57mm}p{59mm}p{39mm}@{}}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{torre\_duplicacion\_sin\_cancelacion\_}\\\texttt{E\_MILO\_8\_150} & Teorema \#1530 puro (inducción $\forall k \in \mathbb{N}$) & \texttt{propext, choice, Quot.sound} \\
+\texttt{ecuacion\_weierstrass\_y\_crecimiento\_}\\\texttt{estricto\_1530} & Motor 1: curva $E_{\mathrm{MILO}}$, $w_j < w_k$ e inyectividad $t_j \ne t_k$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{paridad\_y\_divisibilidad\_2adica\_}\\\texttt{torre\_1530} & Motor 2: $2^k \mid w_k$ e imparidad de $s_{k+1}, z_{k+1}$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{coprimalidad\_pares\_y\_necesidad\_1530} & Motor 3: $\gcd(s_k,w_k)=\gcd(z_k,w_k)=1$ y necesidad $2, 17$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{primeros\_pasos\_exactos\_torre\_1530} & Motor 4: evaluación exacta de \texttt{pasoTorre 0, 1, 2} & \texttt{propext} \\
+\texttt{teorema\_1530\_maestro\_torre\_E\_MILO} & Teorema Maestro unificado del Logro \#12 & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{sec8150} Sistema MILO. Sección 8.150, \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}, declaración \path{torre_duplicacion_sin_cancelacion_E_MILO_8_150} (líneas 451--599).
+\bibitem{dem} G. A. Rojas Avilés (Sistema MILO). \emph{Demostración completa del Teorema \#1530 de MILO}. Documento adjunto del paquete \path{12_Teorema_1530_Torre_Duplicacion_E_MILO}.
+\end{thebibliography}
+\end{document}

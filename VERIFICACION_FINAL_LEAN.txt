@@ -1,0 +1,52 @@
+VERIFICACIÓN FINAL FORMAL — LOGRO MATEMÁTICO #12 (TEOREMA #1530 DE MILO)
+=========================================================================
+
+Fecha y hora local (Honda, Tolima, Colombia): 2026-12-09 13:57:38 -05:00
+Proyecto: MILO — Cuadrados Mágicos 3×3 de Cuadrados Perfectos
+Teorema: #1530 del Índice Maestro (`torre_duplicacion_sin_cancelacion_E_MILO_8_150`)
+Fuente en MILO: FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean (Sección 8.150, líneas 418–599)
+
+1. ENTORNO Y EJECUCIÓN SERIAL
+-----------------------------
+- Toolchain: leanprover/lean4:v4.36.0 (Release, x86_64-unknown-linux-gnu)
+- Modo: ejecución estrictamente serial (`LEAN_NUM_THREADS=1`, `-j 1`)
+- Procesos Lean activos antes y después: `LEAN_ACTIVOS_INICIO: 0`, `LEAN_ACTIVOS: 0`
+- Archivo 1 (`Teorema1530TorreDuplicacionEMILO.lean`): `EXIT_CODE_1: 0` (0 errores, 0 warnings)
+- Archivo 2 (`Teorema1530TorreDuplicacionEMILOVerificado.lean`): `EXIT_CODE_2: 0` (0 errores, 0 warnings)
+- `sorry`: 0 | `sorryAx`: 0 | `native_decide`: 0
+
+2. AUDITORÍA `#print axioms` (6/6 DECLARACIONES — SOLO AXIOMAS ESTÁNDAR)
+------------------------------------------------------------------------
+- `MILO_Seccion_8_150.torre_duplicacion_sin_cancelacion_E_MILO_8_150`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.ecuacion_weierstrass_y_crecimiento_estricto_1530`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.paridad_y_divisibilidad_2adica_torre_1530`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.coprimalidad_pares_y_necesidad_1530`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.primeros_pasos_exactos_torre_1530`
+  -> `[propext]`
+- `MILO_Seccion_8_150.teorema_1530_maestro_torre_E_MILO`
+  -> `[propext, Classical.choice, Quot.sound]`
+
+3. VERIFICACIÓN INDEPENDIENTE EN SYMPY 1.14.0 (ARITMÉTICA EXACTA)
+-----------------------------------------------------------------
+- `k = 0`: `(13, 5, 4, 3)`
+- `k = 1`: `(6529, 1921, 1121, 1560)`
+- `k = 2`: `(206237591201281, 108376421998081, 99101805717119, 43866626821680)`
+- Comprobadas las dos cuádricas, la ecuación de Weierstrass homogeneizada sobre
+  `E_{MILO} : Y^2 = t(t-16)(t-17)`, coprimalidades por pares `gcd(r,w)=gcd(s,w)=gcd(z,w)=1`,
+  imparidad de `r_k` (y de `s_k, z_k` para `k >= 1`), `17 ∤ r_k`, `2^k | w_k` y `w_k >= 3 * 2^k`.
+
+4. COMPILACIÓN DE DOCUMENTOS LATEX (MIKTEX, 3 PASADAS EN DIRECTORIO TEMPORAL)
+-----------------------------------------------------------------------------
+- `Articulo_Cientifico_Teorema_1530.pdf`: OK | 3 páginas | 459.880 bytes | 0 errores | 0 referencias indefinidas
+- `Demostracion_Completa_Teorema_1530.pdf`: OK | 3 páginas | 292.639 bytes | 0 errores | 0 referencias indefinidas
+
+5. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Este logro certifica incondicionalmente la torre de duplicación entera sin cancelación en
+`E_{MILO}` y la infinitud de abscisas racionales distintas `t_k = r_k^2 / w_k^2` que alimentan
+la familia infinita `7/9` con signo (`±z^2`, geometría T4). No produce soluciones estrictamente
+positivas (`+z^2 > 0`) ni cierra el Nivel 3 (`N3`) ni el problema general `9/9` (`ω(E) >= 4`).
